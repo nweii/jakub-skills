@@ -1,0 +1,20 @@
+name: Sync with jakubkrehel/skills
+
+# Pulls new commits from the original repo into this fork. Each merge is a
+# push, which Claude's "Sync automatically" picks up.
+on:
+  schedule:
+    - cron: "17 14 1 * *" # 1st of each month, 14:17 UTC (9:17 or 10:17 Eastern)
+  workflow_dispatch: # "Run workflow" button for an immediate sync
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge upstream main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${{ github.repository }}/merge-upstream" -f branch=main
